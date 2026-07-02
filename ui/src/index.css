@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* rendered outline markdown */
+.scene-md { max-width: 65ch; }
+.scene-md h1 { display: none; }
+.scene-md p { margin: 0 0 0.75rem; }
+.scene-md blockquote {
+  border: 1px solid #8a734a;
+  background: #241f16;
+  color: #e6d9ae;
+  font-style: italic;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 0 0 0.75rem;
+}
+.scene-md blockquote p { margin: 0; }
