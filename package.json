@@ -1,0 +1,35 @@
+{
+  "name": "dm-cockpit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "dm-cockpit": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts serve --campaign fixtures/test-campaign",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "srd:build": "node scripts/build-srd.mjs",
+    "skill:install": "rsync -a --delete skill/dm-prep/ ~/.claude/skills/dm-prep/"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0",
+    "express": "^5.2.1",
+    "gray-matter": "^4.0.3",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.0",
+    "@types/supertest": "^7.2.0",
+    "supertest": "^7.2.2",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}
