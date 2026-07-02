@@ -1,0 +1,24 @@
+[
+ {
+  "slug": "goblin", "name": "Goblin", "size": "Small", "type": "humanoid",
+  "alignment": "neutral evil", "ac": 15, "acNote": "leather armor, shield",
+  "hp": 7, "hitDice": "2d6", "speed": "30 ft.",
+  "abilities": { "str": 8, "dex": 14, "con": 10, "int": 10, "wis": 8, "cha": 8 },
+  "skills": "Stealth +6", "senses": "darkvision 60 ft., passive Perception 9",
+  "languages": "Common, Goblin", "cr": "1/4",
+  "traits": [{ "name": "Nimble Escape", "desc": "The goblin can take the Disengage or Hide action as a bonus action on each of its turns." }],
+  "actions": [{ "name": "Scimitar", "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage." }],
+  "reactions": [], "legendaryActions": []
+ },
+ {
+  "slug": "shadow", "name": "Shadow", "size": "Medium", "type": "undead",
+  "alignment": "chaotic evil", "ac": 12, "hp": 16, "hitDice": "3d8+3", "speed": "40 ft.",
+  "abilities": { "str": 6, "dex": 14, "con": 13, "int": 6, "wis": 10, "cha": 8 },
+  "vulnerabilities": "radiant", "resistances": "acid, cold, fire, lightning, thunder",
+  "immunities": "necrotic, poison", "senses": "darkvision 60 ft., passive Perception 10",
+  "cr": "1/2",
+  "traits": [{ "name": "Shadow Stealth", "desc": "While in dim light or darkness, the shadow can take the Hide action as a bonus action." }],
+  "actions": [{ "name": "Strength Drain", "desc": "Melee Weapon Attack: +4 to hit. Hit: 9 (2d6 + 2) necrotic damage, and the target's Strength score is reduced by 1d4." }],
+  "reactions": [], "legendaryActions": []
+ }
+]
