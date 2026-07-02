@@ -13,6 +13,7 @@ export function CombatTracker({ combat, onChanged }: {
   const [initiative, setInitiative] = useState(10)
   const [statblock, setStatblock] = useState<Monster | null>(null)
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const sel = combat.combatants.find((c) => c.id === selected) ?? null
 
@@ -26,11 +27,21 @@ export function CombatTracker({ combat, onChanged }: {
     }).catch(() => setStatblock(null))
   }, [sel?.monsterRef, sel?.name])
 
-  const act = (payload: Record<string, unknown>) =>
-    api.patchCombat(payload).then((r) => onChanged(r.combat)).catch((e) => setError((e as Error).message))
+  const act = (payload: Record<string, unknown>) => {
+    setBusy(true)
+    api.patchCombat(payload)
+      .then((r) => onChanged(r.combat))
+      .catch((e) => setError((e as Error).message))
+      .finally(() => setBusy(false))
+  }
 
-  const end = () =>
-    api.endCombat().then(() => onChanged(null)).catch((e) => setError((e as Error).message))
+  const end = () => {
+    setBusy(true)
+    api.endCombat()
+      .then(() => onChanged(null))
+      .catch((e) => setError((e as Error).message))
+      .finally(() => setBusy(false))
+  }
 
   return (
     <div>
@@ -40,10 +51,10 @@ export function CombatTracker({ combat, onChanged }: {
       <div className="mb-3 flex items-center gap-3">
         <h2 className="font-serif text-xl font-semibold">⚔ {combat.encounterName}</h2>
         <span className="font-mono text-amber-400">ROUND {combat.round}</span>
-        <button className="rounded border border-zinc-700 px-2 py-1 hover:border-amber-500" onClick={() => act({ action: 'next' })}>
+        <button className="rounded border border-zinc-700 px-2 py-1 hover:border-amber-500 disabled:opacity-40" disabled={busy} onClick={() => act({ action: 'next' })}>
           Next turn ⏵
         </button>
-        <button className="rounded border border-red-900 px-2 py-1 text-red-300 hover:border-red-600" onClick={end}>
+        <button className="rounded border border-red-900 px-2 py-1 text-red-300 hover:border-red-600 disabled:opacity-40" disabled={busy} onClick={end}>
           End combat
         </button>
         {error && <span className="text-xs text-red-400">{error}</span>}
@@ -80,21 +91,21 @@ export function CombatTracker({ combat, onChanged }: {
               <span className="w-full text-zinc-400">Selected: {sel.name}</span>
               <input type="number" className="w-16 rounded border border-zinc-700 bg-zinc-950 px-1 py-0.5 font-mono"
                 value={amount} onChange={(e) => setAmount(Number(e.target.value))} aria-label="amount" />
-              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-red-500"
+              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-red-500 disabled:opacity-40" disabled={busy}
                 onClick={() => act({ action: 'damage', id: sel.id, amount })}>Damage</button>
-              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-emerald-500"
+              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-emerald-500 disabled:opacity-40" disabled={busy}
                 onClick={() => act({ action: 'heal', id: sel.id, amount })}>Heal</button>
-              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-zinc-500"
+              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-zinc-500 disabled:opacity-40" disabled={busy}
                 onClick={() => act({ action: 'remove', id: sel.id })}>Remove</button>
               <input className="w-24 rounded border border-zinc-700 bg-zinc-950 px-1 py-0.5"
                 placeholder="condition" value={condition} onChange={(e) => setCondition(e.target.value)} />
-              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-violet-500"
+              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-violet-500 disabled:opacity-40" disabled={busy}
                 onClick={() => condition && act({ action: 'condition-add', id: sel.id, condition })}>+ cond</button>
-              <button className="rounded border border-zinc-700 px-2 py-0.5"
+              <button className="rounded border border-zinc-700 px-2 py-0.5 disabled:opacity-40" disabled={busy}
                 onClick={() => condition && act({ action: 'condition-remove', id: sel.id, condition })}>− cond</button>
               <input type="number" className="w-16 rounded border border-zinc-700 bg-zinc-950 px-1 py-0.5 font-mono"
                 value={initiative} onChange={(e) => setInitiative(Number(e.target.value))} aria-label="initiative" />
-              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-amber-500"
+              <button className="rounded border border-zinc-700 px-2 py-0.5 hover:border-amber-500 disabled:opacity-40" disabled={busy}
                 onClick={() => act({ action: 'initiative', id: sel.id, value: initiative })}>Set init</button>
             </div>
           )}
