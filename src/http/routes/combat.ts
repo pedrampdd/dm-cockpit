@@ -81,7 +81,7 @@ export function combatRoutes(ctx: AppCtx): Router {
       name: p.character, side: 'pc' as const,
       initiative: body.initiative[p.character] ?? 0,
       hp: c.partyState[p.character]?.hp ?? p.maxHp,
-      maxHp: p.maxHp, ac: p.ac, conditions: [],
+      maxHp: p.maxHp, ac: p.ac, conditions: c.partyState[p.character]?.conditions ?? [],
     }))
     for (const { ref, count } of refs) {
       const m = monsters.find((x) => x.slug === ref)

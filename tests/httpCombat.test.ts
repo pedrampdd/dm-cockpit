@@ -66,4 +66,15 @@ describe('combat routes', () => {
     expect(party.Brynn.hp).toBe(18) // 28 - 10, written back on end
     expect(party.Tam.hp).toBe(12) // untouched PC keeps current value
   })
+
+  it('preserves pre-existing PC conditions across combat (seeded from party.json, not wiped on end)', async () => {
+    const res = await start().expect(200)
+    // Tam is "poisoned" in party.json before combat — must show in the tracker, not enter blank
+    const tam = res.body.combat.combatants.find((c: { id: string }) => c.id === 'tam')
+    expect(tam.conditions).toEqual(['poisoned'])
+    await request(app).post('/api/combat/end').expect(200)
+    // end-writeback round-trips pc.conditions, so party.json must still show Tam poisoned
+    const party = JSON.parse(await readFile(join(dir, 'state', 'party.json'), 'utf8'))
+    expect(party.Tam.conditions).toEqual(['poisoned'])
+  })
 })
