@@ -130,7 +130,7 @@ encounters:
 
 **`threads.md`** — `- [ ] description #tag` checkbox list; app renders it, end-of-session recap proposes check-offs/additions.
 
-**Session log (`sessions/<date>.md`)** — created by "Start session"; the app appends timestamped one-line events (combat results, improv saves, quick notes); "End session" appends an AI-written recap section.
+**Session log (`sessions/<date>.md`)** — created by "Start session"; the app appends timestamped one-line events, both automatic (scene opened, combat started/ended with outcome, improv content saved) and DM-entered quick notes; "End session" appends an AI-written recap section. The log doubles as the AI's live context during play (see §4).
 
 **`state/party.json`** — current HP/conditions/inventory notes per character, keyed by character name.
 **`state/combat.json`** — encounter ref, round number, ordered combatants `{id, name, side, initiative, maxHp, hp, ac, conditions[], monsterRef?}`, active turn index. Deleted (after summary is logged) when combat ends.
@@ -172,7 +172,7 @@ Single process: `dm-cockpit --campaign <dir> [--port 7777] [--ai-model <model>]`
 
 ### Headless Claude integration
 
-- Spawn `claude -p --output-format json` with a task-specific prompt template + a compact auto-assembled context block: party summary, open scene, NPCs present in the open location, open threads, and the DM's hint text.
+- Spawn `claude -p --output-format json` with a task-specific prompt template + a compact auto-assembled context block: party summary (roster + current HP/conditions), open scene, NPCs present in the open location, open threads, **the tail of today's session log (last ~15 entries)**, and the DM's hint text. The session log is the AI's live memory of the night: the app auto-logs scene opens, combat start/end + outcome, and improv saves, and the DM adds one-line quick-log notes for story beats the app can't observe ("party sided with the smugglers"). The quick-log input is focusable from anywhere via keyboard shortcut to keep that habit frictionless.
 - Prompt demands **only JSON matching the zod schema** for the request type; response is parsed and validated; one automatic retry on invalid output; then a visible error with a "regenerate" button.
 - Tool use is disabled for these calls (pure text generation); timeout ~60s.
 - Model is configurable (`--ai-model`). The end-of-session recap is the largest in-app call (input: one session log); anything bigger — one-shot building, module ingestion — belongs to interactive Claude Code via the prep skill, so in-app calls stay fast.
