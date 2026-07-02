@@ -42,4 +42,40 @@ describe('ai routes', () => {
     const today = (await request(app).get('/api/session/today').expect(200)).body.lines
     expect(today.at(-1)).toContain('Saved improvised npc: Yeska')
   })
+
+  it('saves a valid generated encounter', async () => {
+    const res = await request(app).post('/api/ai/save')
+      .send({
+        type: 'encounter',
+        adventure: 'goblin-cellar',
+        data: { name: 'Ambush', monsters: [{ ref: 'goblin', count: 3 }], notes: 'They strike from the dark.' },
+      })
+      .expect(200)
+    expect(res.body.file).toBe('adventures/goblin-cellar/encounters.yaml')
+    const adv = (await request(app).get('/api/adventures/goblin-cellar').expect(200)).body.adventure
+    expect(adv.encounters.some((e: { slug: string }) => e.slug === 'ambush')).toBe(true)
+  })
+
+  it('rejects an encounter with an unknown monster ref (422) and writes nothing', async () => {
+    const res = await request(app).post('/api/ai/save')
+      .send({
+        type: 'encounter',
+        adventure: 'goblin-cellar',
+        data: { name: 'Bad Fight', monsters: [{ ref: 'goblin-boss', count: 1 }], notes: 'nope' },
+      })
+      .expect(422)
+    expect(res.body.error).toContain('goblin-boss')
+    const adv = (await request(app).get('/api/adventures/goblin-cellar').expect(200)).body.adventure
+    expect(adv.encounters.map((e: { slug: string }) => e.slug)).toEqual(['cellar-goblins'])
+  })
+
+  it('rejects an encounter for a nonexistent adventure (404)', async () => {
+    await request(app).post('/api/ai/save')
+      .send({
+        type: 'encounter',
+        adventure: 'no-such-adventure',
+        data: { name: 'Ghost Fight', monsters: [{ ref: 'goblin', count: 1 }], notes: 'nope' },
+      })
+      .expect(404)
+  })
 })

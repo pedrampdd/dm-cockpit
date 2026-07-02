@@ -37,6 +37,20 @@ export function aiRoutes(ctx: AppCtx): Router {
 
   r.post('/api/ai/save', h(async (req, res) => {
     const body = SaveSchema.parse(req.body)
+    if (body.type === 'encounter') {
+      const c = await ctx.getCampaign()
+      if (!c.adventures.find((a) => a.slug === body.adventure)) {
+        res.status(404).json({ error: 'adventure not found' })
+        return
+      }
+      const known = new Set(mergeMonsters(ctx.srd.monsters, c.homebrew).map((m) => m.slug))
+      for (const { ref } of body.data.monsters) {
+        if (!known.has(ref)) {
+          res.status(422).json({ error: `unknown monster ref: ${ref}` })
+          return
+        }
+      }
+    }
     const file = body.type === 'npc'
       ? await saveGeneratedNpc(ctx.dir, body.data)
       : await saveGeneratedEncounter(ctx.dir, body.adventure, body.data)
