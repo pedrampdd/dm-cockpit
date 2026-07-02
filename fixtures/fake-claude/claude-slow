@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+process.stdin.on('data', () => {})
+process.stdin.on('end', () => {
+  setTimeout(() => {
+    process.stdout.write(JSON.stringify({ type: 'result', is_error: false, result: 'late' }))
+  }, 1500)
+})

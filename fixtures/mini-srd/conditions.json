@@ -1,0 +1,6 @@
+[
+ { "slug": "restrained", "name": "Restrained",
+   "desc": "A restrained creature's speed becomes 0. Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage. The creature has disadvantage on Dexterity saving throws." },
+ { "slug": "grappled", "name": "Grappled",
+   "desc": "A grappled creature's speed becomes 0, and it can't benefit from any bonus to its speed. The condition ends if the grappler is incapacitated." }
+]

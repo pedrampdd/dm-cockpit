@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// First call (no marker file): invalid inner payload. Later calls: FAKE_RESULT.
+const { existsSync, writeFileSync } = require('node:fs')
+const marker = process.env.FAKE_MARKER
+process.stdin.on('data', () => {})
+process.stdin.on('end', () => {
+  let result
+  if (marker && !existsSync(marker)) {
+    writeFileSync(marker, '1')
+    result = 'not json at all'
+  } else {
+    result = process.env.FAKE_RESULT ?? '{}'
+  }
+  process.stdout.write(JSON.stringify({ type: 'result', is_error: false, result }))
+})

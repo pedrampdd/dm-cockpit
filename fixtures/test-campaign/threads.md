@@ -1,0 +1,2 @@
+- [ ] Clear Mira's cellar #cellar-noises
+- [x] Find lodging in Millbrook

@@ -1611,7 +1611,13 @@ process.stdin.on('end', () => {
 })
 ```
 
-Make them executable:
+The repo is `"type": "module"`, so these extensionless scripts would otherwise run as ESM and `claude-flaky`'s `require('node:fs')` would throw "require is not defined". Scope the whole directory to CommonJS with a marker package.json, then make the binaries executable:
+
+`fixtures/fake-claude/package.json`:
+```json
+{ "type": "commonjs" }
+```
+
 ```bash
 chmod +x fixtures/fake-claude/claude-*
 ```
