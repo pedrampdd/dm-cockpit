@@ -1,0 +1,17 @@
+name: Test Campaign
+system: dnd5e
+party:
+  - player: Sam
+    character: Brynn
+    class: Fighter
+    level: 3
+    ac: 17
+    maxHp: 28
+    passivePerception: 12
+  - player: Alex
+    character: Tam
+    class: Wizard
+    level: 3
+    ac: 12
+    maxHp: 17
+    passivePerception: 13

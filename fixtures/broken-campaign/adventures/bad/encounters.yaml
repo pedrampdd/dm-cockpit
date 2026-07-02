@@ -1,0 +1,6 @@
+encounters:
+  - slug: bad-fight
+    name: Bad Fight
+    monsters:
+      - ref: goblin
+        count: 0

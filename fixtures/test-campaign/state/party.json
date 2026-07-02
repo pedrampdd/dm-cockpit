@@ -1,0 +1,4 @@
+{
+  "Brynn": { "hp": 28, "conditions": [] },
+  "Tam": { "hp": 12, "conditions": ["poisoned"] }
+}

@@ -1,0 +1,8 @@
+encounters:
+  - slug: cellar-goblins
+    name: Cellar Goblins
+    scene: scene-2-the-cellar
+    monsters:
+      - ref: goblin
+        count: 2
+    notes: Goblins fight from behind crates (half cover).
