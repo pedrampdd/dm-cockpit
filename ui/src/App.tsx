@@ -4,6 +4,7 @@ import type { Adventure, AdventureSummary, CampaignInfo, CombatState, Location, 
 import { TopBar } from './components/TopBar'
 import { Navigator } from './components/Navigator'
 import { Stage } from './components/Stage'
+import { Toolbelt } from './components/Toolbelt'
 import { useSse } from './useSse'
 
 export type Tab = 'scenes' | 'npcs' | 'locations' | 'threads' | 'party'
@@ -76,7 +77,15 @@ export default function App() {
           />
         </main>
         <aside className="w-80 shrink-0 border-l border-zinc-800 bg-zinc-900/60 overflow-y-auto p-3 flex flex-col gap-3">
-          {/* Task 17: <Toolbelt …/> */}
+          <Toolbelt
+            sceneContext={
+              open?.kind === 'scene' && adventureDetail
+                ? `${adventureDetail.title} — ${adventureDetail.scenes.find((s) => s.id === open.scene)?.title ?? ''}`
+                : ''
+            }
+            adventureSlug={open?.kind === 'scene' ? open.adventure : null}
+            onSaved={() => refresh().catch(console.error)}
+          />
         </aside>
       </div>
     </div>
