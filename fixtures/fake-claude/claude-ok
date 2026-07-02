@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// Echo-style fake: returns FAKE_RESULT env (or a default) inside a claude JSON envelope.
+let stdin = ''
+process.stdin.on('data', (c) => (stdin += c))
+process.stdin.on('end', () => {
+  const result = process.env.FAKE_RESULT ?? JSON.stringify({ names: ['Ana', 'Boro', 'Cela'] })
+  process.stdout.write(JSON.stringify({ type: 'result', is_error: false, result }))
+})
